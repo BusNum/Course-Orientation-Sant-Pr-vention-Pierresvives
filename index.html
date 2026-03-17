@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Course Santé – Pierresvives</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&family=Space+Grotesk:wght@400;500;700&display=swap');
+
+:root {
+  --bg: #0e1520;
+  --card: #141e2e;
+  --card2: #1c2a40;
+  --text: #e8f0ff;
+  --muted: #5a7a9a;
+  --border: #243550;
+  --yellow: #ffd166;
+  --red: #ef4565;
+  --green: #00c896;
+  --blue: #3da9fc;
+  --white: #ffffff;
+  --r: 18px;
+  /* profil actif */
+  --accent: #3da9fc;
+  --accent-dark: #1a6aff;
+}
+* { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+body { font-family:'Nunito',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; overflow-x:hidden; user-select:none; }
+
+/* ── ACCUEIL ── */
+#screen-home { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; padding:20px; text-align:center; background:radial-gradient(ellipse at 50% 0%,#1a2a50 0%,var(--bg) 70%); }
+.logo-wrap { width:110px; height:110px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent-dark)); display:flex; align-items:center; justify-content:center; font-size:52px; margin-bottom:18px; box-shadow:0 0 60px rgba(61,169,252,0.4); animation:pulse-logo 3s ease-in-out infinite; }
+@keyframes pulse-logo { 0%,100%{box-shadow:0 0 40px rgba(61,169,252,0.3);} 50%{box-shadow:0 0 80px rgba(61,169,252,0.6);} }
+.app-title { font-family:'Space Grotesk',sans-serif; font-size:24px; font-weight:700; color:var(--white); margin-bottom:4px; }
+.app-location { font-size:12px; color:var(--blue); font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:16px; }
+
+/* Sélection profil */
+.profil-label { font-size:12px; font-weight:700; color:var(--blue); text-transform:uppercase; letter-spacing:1px; margin-bottom:12px; }
+.profils-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; width:100%; max-width:380px; margin-bottom:20px; }
+.profil-btn {
+  padding:14px 10px; border-radius:16px; border:2px solid var(--border);
+  background:var(--card2); cursor:pointer; transition:all .2s; text-align:center;
+}
+.profil-btn .profil-icon { font-size:28px; display:block; margin-bottom:6px; }
+.profil-btn .profil-name { font-size:13px; font-weight:900; color:var(--text); display:block; }
+.profil-btn .profil-age  { font-size:11px; color:var(--muted); display:block; margin-top:2px; }
+.profil-btn.active { border-width:3px; }
+.profil-btn[data-p="enfant"].active   { border-color:#FF9F43; background:rgba(255,159,67,.12); }
+.profil-btn[data-p="ado"].active      { border-color:#00c896; background:rgba(0,200,150,.1); }
+.profil-btn[data-p="adulte"].active   { border-color:#3da9fc; background:rgba(61,169,252,.1); }
+.profil-btn[data-p="senior"].active   { border-color:#a29bfe; background:rgba(162,155,254,.1); }
+
+.team-input-wrap { width:100%; max-width:380px; margin-bottom:16px; }
+.team-input-wrap label { display:block; font-size:12px; font-weight:700; color:var(--blue); text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; }
+.team-input-wrap input { width:100%; padding:12px 16px; border-radius:12px; background:var(--card2); border:2px solid var(--border); color:var(--white); font-family:'Nunito',sans-serif; font-size:17px; outline:none; transition:border-color .2s; }
+.team-input-wrap input:focus { border-color:var(--blue); }
+
+.btn-start { width:100%; max-width:380px; padding:17px; background:linear-gradient(135deg,var(--accent),var(--accent-dark)); border:none; border-radius:var(--r); color:var(--white); font-family:'Space Grotesk',sans-serif; font-size:19px; font-weight:700; cursor:pointer; box-shadow:0 8px 28px rgba(61,169,252,0.35); transition:transform .1s; }
+.btn-start:active { transform:scale(0.97); }
+
+.info-chips { display:flex; gap:8px; margin-top:18px; flex-wrap:wrap; justify-content:center; }
+.chip { padding:5px 12px; border-radius:20px; background:var(--card2); border:1px solid var(--border); font-size:11px; color:var(--muted); }
+
+/* ── SAISIE ── */
+#screen-saisie { display:none; min-height:100vh; background:radial-gradient(ellipse at 50% 30%,#1a2a50 0%,var(--bg) 60%); padding:36px 22px; text-align:center; }
+#screen-saisie h2 { font-size:20px; font-weight:900; margin-bottom:6px; }
+#screen-saisie p  { color:var(--muted); font-size:13px; margin-bottom:24px; }
+.num-display { font-family:'Space Grotesk',monospace; font-size:48px; font-weight:700; color:var(--blue); letter-spacing:12px; background:var(--card2); border-radius:14px; padding:12px 18px; margin-bottom:18px; border:2px solid var(--border); }
+.numpad { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; max-width:290px; margin:0 auto 18px; }
+.num-key { padding:16px; border-radius:14px; background:var(--card2); border:2px solid var(--border); color:var(--white); font-family:'Space Grotesk',sans-serif; font-size:20px; font-weight:700; cursor:pointer; transition:all .1s; }
+.num-key:active { background:var(--blue); border-color:var(--blue); color:var(--bg); transform:scale(0.94); }
+.num-key.del { color:var(--red); font-size:16px; }
+.num-key.ok  { color:var(--green); font-size:14px; background:rgba(0,200,150,.1); border-color:rgba(0,200,150,.3); }
+
+/* ── BALISE ── */
+#screen-balise { display:none; min-height:100vh; }
+.top-bar { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; background:var(--card); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10; }
+.top-bar-left { display:flex; align-items:center; gap:8px; }
+.score-badge { background:var(--accent); color:var(--bg); padding:3px 10px; border-radius:20px; font-weight:900; font-size:14px; }
+.profil-pill { padding:3px 10px; border-radius:20px; font-size:11px; font-weight:700; border:1px solid var(--border); }
+.timer-badge { background:var(--card2); border:1px solid var(--border); padding:3px 10px; border-radius:20px; font-weight:700; font-size:13px; font-family:'Space Grotesk',monospace; }
+.timer-badge.warning { color:var(--yellow); border-color:var(--yellow); }
+.timer-badge.danger  { color:var(--red); border-color:var(--red); animation:blink .5s infinite; }
+@keyframes blink { 50%{opacity:.4;} }
+.balise-counter { font-size:11px; color:var(--muted); }
+
+.avatar-wrap { display:flex; align-items:flex-end; justify-content:center; padding:16px 16px 0; gap:12px; }
+.avatar-body { width:70px; height:70px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent-dark)); display:flex; align-items:center; justify-content:center; font-size:38px; flex-shrink:0; box-shadow:0 4px 18px rgba(61,169,252,0.35); animation:float 3s ease-in-out infinite; }
+@keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-5px);} }
+.avatar-name { font-size:8px; font-weight:700; color:var(--accent); text-align:center; margin-top:3px; letter-spacing:1px; text-transform:uppercase; }
+.speech-bubble { background:var(--card2); border:2px solid var(--accent); border-radius:14px 14px 14px 4px; padding:11px 13px; max-width:240px; font-size:13px; line-height:1.5; animation:bubble-in .3s ease-out; }
+@keyframes bubble-in { from{opacity:0;transform:translateX(-8px);} to{opacity:1;transform:translateX(0);} }
+
+.balise-card { margin:12px; border-radius:var(--r); overflow:hidden; background:var(--card); border:1px solid var(--border); }
+.balise-header { padding:13px 16px; display:flex; align-items:center; gap:11px; }
+.balise-num { width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-size:19px; font-weight:700; flex-shrink:0; }
+.balise-theme { font-size:16px; font-weight:900; }
+.balise-pts   { font-size:11px; font-weight:700; opacity:.7; margin-top:2px; }
+
+.section { margin:0 12px 10px; border-radius:13px; padding:13px; }
+.section-title { font-size:9px; font-weight:900; letter-spacing:2px; text-transform:uppercase; margin-bottom:7px; display:flex; align-items:center; gap:6px; }
+.section-body  { font-size:14px; line-height:1.65; }
+.section-savoir { background:rgba(61,169,252,.08); border:1px solid rgba(61,169,252,.2); }
+.section-savoir .section-title { color:var(--blue); }
+.section-defi   { background:rgba(255,209,102,.07); border:1px solid rgba(255,209,102,.2); }
+.section-defi .section-title   { color:var(--yellow); }
+
+/* ── QCM ── */
+.qcm-wrap { margin:0 12px 12px; }
+.qcm-question { font-size:14px; font-weight:700; margin-bottom:11px; padding:11px; background:var(--card2); border-radius:11px; line-height:1.4; }
+.qcm-options { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+.qcm-btn { padding:13px 9px; border-radius:11px; border:2px solid var(--border); background:var(--card2); color:var(--text); font-family:'Nunito',sans-serif; font-size:13px; font-weight:700; cursor:pointer; transition:all .15s; text-align:center; line-height:1.3; }
+.qcm-btn:active { transform:scale(0.96); }
+.qcm-btn.correct { background:rgba(0,200,150,.2); border-color:var(--green); color:var(--green); }
+.qcm-btn.wrong   { background:rgba(239,69,101,.15); border-color:var(--red); color:var(--red); }
+.qcm-btn:disabled { cursor:default; }
+
+/* Taille police adaptée enfants */
+body.profil-enfant .qcm-btn    { font-size:15px; padding:15px 10px; }
+body.profil-enfant .section-body { font-size:16px; }
+body.profil-enfant .qcm-question { font-size:16px; }
+body.profil-enfant .speech-bubble { font-size:15px; }
+
+/* ── VALIDATION ── */
+.si-panel { margin:0 12px 12px; border-radius:13px; padding:16px; background:rgba(61,169,252,.08); border:2px solid rgba(61,169,252,.25); text-align:center; display:none; }
+.si-panel.show { display:block; animation:slide-up .3s ease-out; }
+@keyframes slide-up { from{opacity:0;transform:translateY(16px);} to{opacity:1;transform:translateY(0);} }
+.si-title { color:var(--blue); font-size:10px; font-weight:900; letter-spacing:2px; text-transform:uppercase; margin-bottom:10px; }
+.si-finger-btn { width:100%; padding:20px 16px; background:linear-gradient(135deg,#1a2a50,#0e1a35); border:3px solid var(--blue); border-radius:14px; color:var(--white); font-family:'Space Grotesk',sans-serif; font-size:17px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:11px; }
+.si-finger-btn:active { transform:scale(0.96); }
+.finger-icon { font-size:34px; animation:finger-pulse 1.5s ease-in-out infinite; }
+@keyframes finger-pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.15) translateY(-3px);} }
+.si-validated { display:none; text-align:center; }
+.si-validated.show { display:block; animation:pop-in .4s cubic-bezier(0.34,1.56,0.64,1); }
+@keyframes pop-in { from{opacity:0;transform:scale(0.5);} to{opacity:1;transform:scale(1);} }
+.validated-icon { font-size:56px; margin-bottom:6px; }
+.validated-pts { font-size:21px; font-weight:900; }
+
+.btn-next { display:none; width:calc(100% - 24px); margin:0 12px 22px; padding:15px; background:linear-gradient(135deg,var(--accent),var(--accent-dark)); border:none; border-radius:var(--r); color:var(--white); font-family:'Space Grotesk',sans-serif; font-size:16px; font-weight:700; cursor:pointer; }
+.btn-next.show { display:block; animation:slide-up .3s ease-out; }
+.btn-next:active { transform:scale(0.98); }
+
+/* ── FIN ── */
+#screen-fin { display:none; min-height:100vh; background:radial-gradient(ellipse at 50% 20%,#1a2a50 0%,var(--bg) 60%); padding:36px 22px; text-align:center; }
+.podium-icon { font-size:72px; animation:trophy 2s ease-in-out; }
+@keyframes trophy { 0%{transform:rotate(-15deg) scale(0.5);opacity:0;} 60%{transform:rotate(5deg) scale(1.1);} 100%{transform:rotate(0) scale(1);opacity:1;} }
+.final-score { font-family:'Space Grotesk',sans-serif; font-size:68px; font-weight:700; color:var(--accent); line-height:1; margin:14px 0 4px; }
+.final-label { font-size:13px; color:var(--muted); margin-bottom:20px; }
+.results-table { width:100%; border-collapse:collapse; margin:16px 0; text-align:left; }
+.results-table th { background:var(--card2); padding:9px 10px; font-size:10px; font-weight:900; letter-spacing:1px; text-transform:uppercase; color:var(--muted); }
+.results-table td { padding:9px 10px; border-top:1px solid var(--border); font-size:12px; }
+.urgence-box { background:rgba(239,69,101,.1); border:1px solid rgba(239,69,101,.3); border-radius:11px; padding:12px; margin:14px 0; text-align:left; }
+.urgence-box h4 { color:var(--red); font-size:11px; letter-spacing:1px; text-transform:uppercase; margin-bottom:7px; }
+.urgence-box p  { font-size:12px; line-height:1.7; }
+.btn-restart { width:100%; padding:14px; margin-top:10px; background:var(--card2); border:2px solid var(--border); border-radius:var(--r); color:var(--text); font-family:'Space Grotesk',sans-serif; font-size:15px; font-weight:700; cursor:pointer; }
+</style>
+</head>
+<body>
+
+<!-- ════════ ACCUEIL ════════ -->
+<div id="screen-home">
+  <div class="logo-wrap">☝️</div>
+  <div class="app-title">SPORT'IDENT COURSE SANTÉ</div>
+  <div class="app-location">Domaine de Pierresvives · Montpellier</div>
+
+  <!-- Sélection profil -->
+  <div class="profil-label">Choisir mon profil</div>
+  <div class="profils-grid">
+    <button class="profil-btn" data-p="enfant" onclick="selectProfil(this)">
+      <span class="profil-icon">🧒</span>
+      <span class="profil-name">Enfants</span>
+      <span class="profil-age">6 – 10 ans</span>
+    </button>
+    <button class="profil-btn" data-p="ado" onclick="selectProfil(this)">
+      <span class="profil-icon">🧑</span>
+      <span class="profil-name">Ados</span>
+      <span class="profil-age">12 – 16 ans</span>
+    </button>
+    <button class="profil-btn" data-p="adulte" onclick="selectProfil(this)">
+      <span class="profil-icon">🧑‍💼</span>
+      <span class="profil-name">Adultes</span>
+      <span class="profil-age">+ de 18 ans</span>
+    </button>
+    <button class="profil-btn" data-p="senior" onclick="selectProfil(this)">
+      <span class="profil-icon">👴</span>
+      <span class="profil-name">Séniors</span>
+      <span class="profil-age">+ de 60 ans</span>
+    </button>
+  </div>
+
+  <div class="team-input-wrap">
+    <label>Prénom / Équipe</label>
+    <input type="text" id="team-name" placeholder="Ex : Marie" maxlength="20">
+  </div>
+
+  <button class="btn-start" onclick="startCourse()">☝️ &nbsp;DÉMARRER LA COURSE</button>
+  <div class="info-chips">
+    <span class="chip">⏱ 5 minutes</span>
+    <span class="chip">🎯 10 balises</span>
+    <span class="chip">🔢 N° 42 à 51</span>
+  </div>
+</div>
+
+<!-- ════════ SAISIE ════════ -->
+<div id="screen-saisie">
+  <h2>☝️ Quelle balise ?</h2>
+  <p>Saisis le numéro de la balise atteinte</p>
+  <div class="num-display" id="num-display">_ _</div>
+  <div class="numpad">
+    <button class="num-key" onclick="numKey('1')">1</button>
+    <button class="num-key" onclick="numKey('2')">2</button>
+    <button class="num-key" onclick="numKey('3')">3</button>
+    <button class="num-key" onclick="numKey('4')">4</button>
+    <button class="num-key" onclick="numKey('5')">5</button>
+    <button class="num-key" onclick="numKey('6')">6</button>
+    <button class="num-key" onclick="numKey('7')">7</button>
+    <button class="num-key" onclick="numKey('8')">8</button>
+    <button class="num-key" onclick="numKey('9')">9</button>
+    <button class="num-key del" onclick="numKey('del')">⌫</button>
+    <button class="num-key" onclick="numKey('0')">0</button>
+    <button class="num-key ok" onclick="numKey('ok')">OK ✓</button>
+  </div>
+  <p id="saisie-error" style="color:var(--red);font-size:13px;min-height:18px;"></p>
+</div>
+
+<!-- ════════ BALISE ════════ -->
+<div id="screen-balise">
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <span class="score-badge" id="score-display">? pts</span>
+      <span class="profil-pill" id="profil-pill">–</span>
+      <span class="balise-counter">
+        <span id="visited-count">0</span> / 10 ·
+        <span id="remaining-count" style="color:var(--yellow);font-weight:900;">10 restantes</span>
+      </span>
+    </div>
+    <span class="timer-badge" id="timer-display">05:00</span>
+  </div>
+
+  <div class="avatar-wrap">
+    <div>
+      <div class="avatar-body" id="avatar-emoji">☝️</div>
+      <div class="avatar-name">SPORT'ID</div>
+    </div>
+    <div class="speech-bubble" id="avatar-speech">Bienvenue !</div>
+  </div>
+
+  <div class="balise-card">
+    <div class="balise-header">
+      <div class="balise-num" id="b-num">42</div>
+      <div>
+        <div class="balise-theme" id="b-theme"></div>
+        <div class="balise-pts"   id="b-pts"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section section-savoir">
+    <div class="section-title">📋 Le saviez-vous ?</div>
+    <div class="section-body" id="b-savoir"></div>
+  </div>
+  <div class="section section-defi">
+    <div class="section-title">🎯 Ton défi</div>
+    <div class="section-body" id="b-defi"></div>
+  </div>
+
+  <div class="qcm-wrap">
+    <div class="qcm-question" id="qcm-question"></div>
+    <div class="qcm-options"  id="qcm-options"></div>
+  </div>
+
+  <div class="si-panel" id="si-panel">
+    <div class="si-title">☝️ Valide ton passage</div>
+    <button class="si-finger-btn" id="si-btn" onclick="validatePassage()">
+      <span class="finger-icon">👆</span>
+      <span>VALIDE ET ENREGISTRE<br><small style="font-size:11px;opacity:.7">avec ton doigt numérique</small></span>
+    </button>
+    <div class="si-validated" id="si-validated">
+      <div class="validated-icon">✅</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:5px;">Balise enregistrée !</div>
+      <div class="validated-pts" id="validated-pts"></div>
+      <div id="validated-calcul" style="font-size:12px;color:var(--muted);margin-top:5px;"></div>
+    </div>
+  </div>
+
+  <button class="btn-next" id="btn-next" onclick="nextBalise()">Prochaine balise →</button>
+  <div style="height:36px;"></div>
+</div>
+
+<!-- ════════ FIN ════════ -->
+<div id="screen-fin">
+  <div class="podium-icon" id="podium-icon">🏆</div>
+  <div style="font-size:18px;font-weight:900;margin-bottom:4px;" id="fin-team"></div>
+  <div class="final-score" id="final-score">0</div>
+  <div class="final-label">points au total</div>
+  <div id="fin-detail" style="font-size:12px;margin-bottom:14px;display:none;"></div>
+  <table class="results-table">
+    <thead><tr><th>N°</th><th>Thème</th><th>Pts</th><th>QCM</th></tr></thead>
+    <tbody id="results-body"></tbody>
+  </table>
+  <div class="urgence-box">
+    <h4>📞 Numéros utiles</h4>
+    <p><strong>15</strong> SAMU · <strong>17</strong> Police · <strong>18</strong> Pompiers<br>
+    <strong>3114</strong> Prévention suicide · <strong>119</strong> Enfance en danger<br>
+    <strong>3977</strong> Maltraitance séniors · <strong>0800 23 13 13</strong> Drogues</p>
+  </div>
+  <button class="btn-restart" onclick="restart()">🔄 Nouvelle course</button>
+  <div style="height:28px;"></div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// BASE DE DONNÉES — 4 profils × 10 balises (n° 42 à 51)
+// ═══════════════════════════════════════════════════════════════
+const DATA = {
+
+  // ─────────────────────────────────────────
+  enfant: {
+    label:"🧒 Enfants",
+    color:"#FF9F43",
+    avatarDefault:"🧒",
+    balises:[
+      {num:42,theme:"🏃 Je bouge !",pts:10,
+       savoir:"Bouger 60 minutes par jour rend les muscles plus forts et le cerveau plus rapide ! Tu peux courir, sauter, danser ou nager.",
+       defi:"Fais 5 sauts groupés sur place. Allez, on y va !",
+       question:"Combien de minutes doit-on bouger chaque jour ?",
+       options:["10 min","30 min","60 min","120 min"],correct:2,
+       speech:"Balise 42 ! Tu as bien couru pour arriver ici 🏃 Lis, fais le défi, réponds !",avatar:"🏃"},
+      {num:43,theme:"😴 Le sommeil",pts:10,
+       savoir:"Les enfants ont besoin de 9 à 11 heures de sommeil chaque nuit. Pendant que tu dors, ton cerveau mémorise tout ce que tu as appris !",
+       defi:"Bâille 3 fois de suite. C'est bon pour se détendre !",
+       question:"Combien d'heures doit dormir un enfant de ton âge ?",
+       options:["5 à 6h","7 à 8h","9 à 11h","12 à 14h"],correct:2,
+       speech:"Balise 43 😴 Est-ce que tu dors bien la nuit ? Voyons ça !",avatar:"😴"},
+      {num:44,theme:"📱 Les écrans",pts:10,
+       savoir:"Trop d'écrans fatigue les yeux et le cerveau. La règle des 3-6-9 : pas d'écran avant 3 ans, jeux simples avant 6 ans, internet après 9 ans !",
+       defi:"Regarde au loin pendant 20 secondes pour reposer tes yeux.",
+       question:"Que dit la règle 3-6-9 sur internet ?",
+       options:["Dès 3 ans","Dès 6 ans","Dès 9 ans","Dès 12 ans"],correct:2,
+       speech:"Balise 44 📱 Tu utilises un écran là, c'est vrai ! Mais sais-tu la règle ?",avatar:"📱"},
+      {num:45,theme:"🥗 Bien manger",pts:10,
+       savoir:"Pour grandir en bonne santé, il faut manger 5 fruits et légumes par jour. Les légumes contiennent des vitamines qui t'aident à grandir fort !",
+       defi:"Cite 3 légumes que tu aimes manger. Si tu n'en aimes aucun, challenge accepté !",
+       question:"Combien de fruits et légumes faut-il manger chaque jour ?",
+       options:["1","3","5","10"],correct:2,
+       speech:"Balise 45 🥗 Est-ce que tu manges bien ? Montrons ce qu'on sait !",avatar:"🥗"},
+      {num:46,theme:"💧 Boire de l'eau",pts:20,
+       savoir:"L'eau est la meilleure boisson ! Les sodas contiennent beaucoup trop de sucre. Une canette de soda = 7 morceaux de sucre. Bois de l'eau !",
+       defi:"Si tu as de l'eau, bois une gorgée maintenant. L'eau c'est la vie !",
+       question:"Combien de morceaux de sucre contient une canette de soda ?",
+       options:["1","3","7","15"],correct:2,
+       speech:"Balise 46 💧 Tu as soif ? Tu préfères quoi comme boisson ?",avatar:"💧"},
+      {num:47,theme:"🤗 Les émotions",pts:20,
+       savoir:"Tout le monde peut se sentir triste, en colère ou inquiet. C'est normal ! Parler à un adulte de confiance aide toujours. Tu n'es jamais seul !",
+       defi:"Montre avec ton visage : la joie, la surprise, la tristesse. C'est rigolo !",
+       question:"Que faire quand on se sent triste ou inquiet ?",
+       options:["Se cacher","Crier","En parler à un adulte","Rien"],correct:2,
+       speech:"Balise 47 🤗 Les émotions c'est important ! Voyons ce que tu sais.",avatar:"🤗"},
+      {num:48,theme:"🫁 Je respire",pts:20,
+       savoir:"Respirer profondément calme le corps et l'esprit. Les pompiers et les sportifs utilisent la respiration pour rester concentrés sous pression.",
+       defi:"Inspire lentement en comptant jusqu'à 4, souffle en comptant jusqu'à 4. Répète 3 fois.",
+       question:"À quoi sert la respiration profonde ?",
+       options:["À courir plus vite","À calmer le corps","À mieux voir","À mieux entendre"],correct:1,
+       speech:"Balise 48 🫁 Souffle ! Tu as bien couru. Voici une astuce magique.",avatar:"🌬️"},
+      {num:49,theme:"☀️ Le soleil",pts:20,
+       savoir:"Le soleil est bon pour la santé mais peut brûler la peau ! Il faut mettre de la crème solaire et se mettre à l'ombre entre 12h et 16h en été.",
+       defi:"Repère l'endroit le plus ombragé autour de toi. C'est ton abri en été !",
+       question:"Entre quelles heures faut-il se protéger du soleil en été ?",
+       options:["8h-10h","10h-12h","12h-16h","16h-18h"],correct:2,
+       speech:"Balise 49 ☀️ Regarde le ciel ! Tu connais les règles du soleil ?",avatar:"☀️"},
+      {num:50,theme:"🦷 Mes dents",pts:20,
+       savoir:"Se brosser les dents matin et soir pendant 2 minutes chasse les microbes. Si tu ne te brosses pas les dents, les microbes mangent le sucre et font des trous !",
+       defi:"Mime le brossage de dents pendant 10 secondes. Bien faire les gencives !",
+       question:"Combien de fois par jour faut-il se brosser les dents ?",
+       options:["1 fois","2 fois","3 fois","4 fois"],correct:1,
+       speech:"Balise 50 🦷 Tes dents travaillent dur ! Sais-tu bien en prendre soin ?",avatar:"✨"},
+      {num:51,theme:"🌿 La nature",pts:20,
+       savoir:"Les arbres et les plantes produisent l'oxygène que tu respires. Les palmiers de Pierresvives purifient l'air et font baisser la chaleur en ville.",
+       defi:"Touche l'écorce d'un palmier et compte ses feuilles pendant 15 secondes.",
+       question:"Que produisent les arbres dont nous avons besoin pour vivre ?",
+       options:["Du sucre","Du lait","De l'oxygène","De l'eau"],correct:2,
+       speech:"Balise 51 🌿 Dernière balise ! Les palmiers ont un secret…",avatar:"🌴"},
+    ]
+  },
+
+  // ─────────────────────────────────────────
+  ado: {
+    label:"🧑 Ados 12-16",
+    color:"#00c896",
+    avatarDefault:"🧑",
+    balises:[
+      {num:42,theme:"🏃 Activité physique",pts:10,
+       savoir:"L'OMS recommande 60 min d'activité physique par jour pour les ados. Ça améliore la concentration, réduit le stress et favorise un meilleur sommeil.",
+       defi:"Fais 10 squats dans l'allée des palmiers avant de repartir !",
+       question:"Combien de minutes d'activité physique par jour recommande l'OMS aux ados ?",
+       options:["30 min","45 min","60 min","90 min"],correct:2,
+       speech:"Balise 42 🏃 T'as couru pour arriver là ! L'OMS a des recommandations… tu les connais ?",avatar:"🏃"},
+      {num:43,theme:"😴 Sommeil",pts:10,
+       savoir:"Un ado a besoin de 8 à 10h de sommeil. Le manque de sommeil affecte la mémoire, la gestion des émotions et les résultats scolaires.",
+       defi:"Ferme les yeux 20 secondes et respire profondément. Ressens le calme.",
+       question:"Combien d'heures de sommeil un ado doit-il dormir chaque nuit ?",
+       options:["6h","7h","8 à 10h","12h"],correct:2,
+       speech:"Balise 43 😴 Le sommeil c'est la récup de ton cerveau. Combien d'heures te faut-il ?",avatar:"😴"},
+      {num:44,theme:"📱 Écrans & santé",pts:10,
+       savoir:"Plus de 3h/jour d'écrans augmentent le risque de dépression et de troubles du sommeil. Ironique de lire ça sur une tablette !",
+       defi:"Reste 30 secondes sans regarder ton téléphone. Observe le parvis autour de toi.",
+       question:"Au-delà de combien d'heures d'écran les risques pour la santé augmentent-ils ?",
+       options:["1h","2h","3h","5h"],correct:2,
+       speech:"Balise 44 📱 Ironique d'utiliser un écran pour apprendre ça, non ? 😄",avatar:"📱"},
+      {num:45,theme:"🥗 Nutrition sport",pts:20,
+       savoir:"Pendant l'effort, les glucides sont le carburant principal. Hydrate-toi avant, pendant, après. Une déshydratation de 2% réduit les perfs de 20% !",
+       defi:"Bois une gorgée d'eau si tu en as. L'hydratation c'est la performance.",
+       question:"Quel nutriment fournit l'énergie principale pendant l'effort sportif ?",
+       options:["Les lipides","Les vitamines","Les glucides","Les minéraux"],correct:2,
+       speech:"Balise 45 🥗 Tu cours → tu consommes. Sais-tu ce que mange un sportif ?",avatar:"🥗"},
+      {num:46,theme:"🚬 Tabac & sport",pts:20,
+       savoir:"Fumer réduit la capacité pulmonaire de 30% et double le temps de récupération après l'effort. La 1ère cigarette peut créer une dépendance en quelques semaines.",
+       defi:"Retiens ta respiration 15 secondes. C'est ce que ressent un fumeur à l'effort.",
+       question:"De combien le tabac réduit-il la capacité pulmonaire ?",
+       options:["10%","20%","30%","50%"],correct:2,
+       speech:"Balise 46 🚬 Le tabac, ennemi n°1 du sportif. Les chiffres vont te surprendre.",avatar:"⚠️"},
+      {num:47,theme:"🧠 Santé mentale",pts:20,
+       savoir:"1 ado sur 5 souffre d'anxiété. 30 min de sport libèrent des endorphines qui réduisent le stress autant qu'un antidépresseur léger. Tu en fais là !",
+       defi:"Inspire 4s, retiens 4s, expire 4s. Répète 3 fois. Cohérence cardiaque.",
+       question:"Quel est le numéro national de prévention du suicide, disponible 24h/24 ?",
+       options:["15","17","3114","119"],correct:2,
+       speech:"Balise 47 🧠 Sport et santé mentale sont liés. Tu le ressens en ce moment !",avatar:"💚"},
+      {num:48,theme:"🍺 Alcool & cerveau",pts:20,
+       savoir:"L'alcool est un poison pour le cerveau en développement. Avant 18 ans, même en petite quantité, il détruit des neurones de façon irréversible.",
+       defi:"Calcule : si 1 verre d'alcool = 48h de récupération sportive perdue, combien pour 3 ?",
+       question:"Avant quel âge l'alcool est-il particulièrement dangereux pour le cerveau ?",
+       options:["14 ans","16 ans","18 ans","21 ans"],correct:2,
+       speech:"Balise 48 🍺 Sujet sérieux. Le cerveau d'un ado n'est pas invincible.",avatar:"🧠"},
+      {num:49,theme:"🌐 Réseaux & image",pts:20,
+       savoir:"80% des photos sur les réseaux sont retouchées. Se comparer à ces images crée une image corporelle négative. Ton corps est ton outil de sport !",
+       defi:"Pense à 3 choses que tu apprécies dans ton corps ou tes capacités physiques.",
+       question:"Quel pourcentage des photos sur les réseaux sont retouchées ou filtrées ?",
+       options:["20%","50%","80%","100%"],correct:2,
+       speech:"Balise 49 📸 Les réseaux et ton image de toi… parlons-en.",avatar:"🤳"},
+      {num:50,theme:"🫀 Cœur & cardio",pts:20,
+       savoir:"L'exercice régulier réduit le risque cardiovasculaire de 35%. Le cœur est un muscle : en l'entraînant tu peux descendre ton rythme au repos à 50 bpm !",
+       defi:"Prends ton pouls : 2 doigts sur le poignet, compte 10s × 6 = fréquence/min.",
+       question:"De combien l'exercice régulier réduit-il le risque cardiovasculaire ?",
+       options:["10%","20%","35%","50%"],correct:2,
+       speech:"Balise 50 🫀 Ton cœur travaille. Voyons si tu en connais les bénéfices !",avatar:"❤️"},
+      {num:51,theme:"🌞 Nature & bien-être",pts:20,
+       savoir:"20 min d'activité en plein air réduisent le cortisol (stress) de 21% et boostent la vitamine D. Pierresvives a été conçu pour le bien-être de tous !",
+       defi:"Nomme 5 choses que tu vois, 3 que tu entends, 1 que tu ressens. Exercice de pleine conscience.",
+       question:"De combien une activité de 20 min en plein air réduit-elle le stress ?",
+       options:["5%","10%","21%","40%"],correct:2,
+       speech:"Balise 51 🌞 Dernière balise ! Profite du cadre de Pierresvives.",avatar:"🌿"},
+    ]
+  },
+
+  // ─────────────────────────────────────────
+  adulte: {
+    label:"🧑‍💼 Adultes",
+    color:"#3da9fc",
+    avatarDefault:"🧑‍💼",
+    balises:[
+      {num:42,theme:"🏃 Activité physique",pts:10,
+       savoir:"L'OMS recommande 150 min d'activité modérée par semaine pour les adultes, soit 30 min/jour 5 fois par semaine. Seulement 25% des Français y parviennent.",
+       defi:"Calculez votre moyenne hebdomadaire d'activité physique. Êtes-vous dans les clous ?",
+       question:"Combien de minutes d'activité modérée l'OMS recommande-t-elle par semaine aux adultes ?",
+       options:["75 min","100 min","150 min","300 min"],correct:2,
+       speech:"Balise 42 🏃 Vous voilà actif ! L'OMS a ses recommandations pour les adultes…",avatar:"🏃"},
+      {num:43,theme:"😴 Sommeil adulte",pts:10,
+       savoir:"Un adulte a besoin de 7 à 9h de sommeil. La dette de sommeil s'accumule et ne se récupère pas le week-end. Elle augmente le risque d'obésité, de diabète et de maladies cardiaques.",
+       defi:"Estimez vos heures de sommeil moyennes. Avez-vous une dette de sommeil ?",
+       question:"Quelle est la durée de sommeil recommandée pour un adulte ?",
+       options:["5 à 6h","6 à 7h","7 à 9h","9 à 11h"],correct:2,
+       speech:"Balise 43 😴 Le sommeil, parent pauvre de la santé adulte. Combien d'heures dormez-vous ?",avatar:"😴"},
+      {num:44,theme:"🫀 Maladies cardiovasculaires",pts:20,
+       savoir:"Les maladies cardiovasculaires sont la 1ère cause de mortalité en France. 75% des cas pourraient être évités avec une alimentation équilibrée, de l'exercice et l'arrêt du tabac.",
+       defi:"Serrez votre poing 3 fois de suite. C'est la force que met votre cœur à chaque battement.",
+       question:"Quelle part des maladies cardiaques pourrait être évitée par le mode de vie ?",
+       options:["25%","50%","75%","90%"],correct:2,
+       speech:"Balise 44 🫀 Le cœur, muscle de toute une vie. Quelques chiffres à connaître.",avatar:"❤️"},
+      {num:45,theme:"🥗 Alimentation équilibrée",pts:20,
+       savoir:"Le Programme National Nutrition Santé recommande 5 fruits et légumes/jour, 2 portions de poisson/semaine et de limiter la charcuterie à 150g/semaine maximum.",
+       defi:"Mémorisez ces 3 chiffres : 5 fruits/légumes, 2 poissons, 150g charcuterie max.",
+       question:"Quelle est la consommation maximale de charcuterie recommandée par semaine ?",
+       options:["100g","150g","300g","500g"],correct:1,
+       speech:"Balise 45 🥗 Le PNNS recommande des quantités précises. Les connaissez-vous ?",avatar:"🥗"},
+      {num:46,theme:"🚬 Tabac & bénéfices arrêt",pts:20,
+       savoir:"À l'arrêt du tabac : après 20 min la tension baisse, après 24h le risque d'infarctus diminue, après 1 an le risque coronarien est divisé par 2, après 10 ans le risque de cancer du poumon est réduit de 50%.",
+       defi:"Calculez combien un fumeur d'1 paquet/jour dépense en 1 an (environ 8€/paquet).",
+       question:"Après combien de temps sans tabac le risque coronarien est-il divisé par 2 ?",
+       options:["1 mois","6 mois","1 an","5 ans"],correct:2,
+       speech:"Balise 46 🚬 Les bénéfices de l'arrêt du tabac sont rapides et mesurables.",avatar:"⚕️"},
+      {num:47,theme:"🧠 Santé mentale au travail",pts:20,
+       savoir:"En France, 1 actif sur 3 souffre de burn-out. Les principaux facteurs sont la surcharge de travail, le manque d'autonomie et le manque de reconnaissance.",
+       defi:"Prenez 2 minutes pour faire 5 respirations profondes. C'est de la prévention active.",
+       question:"Quelle proportion des actifs souffre de burn-out en France ?",
+       options:["1 sur 10","1 sur 5","1 sur 3","1 sur 2"],correct:2,
+       speech:"Balise 47 🧠 Le bien-être au travail, enjeu majeur de santé publique.",avatar:"💼"},
+      {num:48,theme:"💊 Médicaments & automédication",pts:20,
+       savoir:"Les Français sont les plus grands consommateurs d'antibiotiques en Europe. 50% des prescriptions d'antibiotiques sont inutiles. La résistance aux antibiotiques est une urgence mondiale.",
+       defi:"Pensez à votre armoire à pharmacie. Y a-t-il des médicaments périmés ? À jeter en pharmacie !",
+       question:"Quelle proportion des prescriptions d'antibiotiques est estimée inutile ?",
+       options:["20%","35%","50%","70%"],correct:2,
+       speech:"Balise 48 💊 La surconsommation de médicaments, un problème français.",avatar:"💊"},
+      {num:49,theme:"☀️ Prévention cancers cutanés",pts:20,
+       savoir:"Le mélanome augmente de 3% par an en France. La protection solaire (SPF 50, renouvellée toutes les 2h) est le geste de prévention le plus efficace contre les cancers de la peau.",
+       defi:"Repérez votre grain de beauté le plus grand. Connaissez-vous la règle ABCDE du mélanome ?",
+       question:"De combien le nombre de mélanomes augmente-t-il chaque année en France ?",
+       options:["1%","2%","3%","5%"],correct:2,
+       speech:"Balise 49 ☀️ Le soleil sur le parvis est agréable. Mais connaissez-vous les risques ?",avatar:"☀️"},
+      {num:50,theme:"🍷 Alcool & santé",pts:20,
+       savoir:"Santé Publique France recommande de ne pas dépasser 10 verres standard par semaine et 2 verres par jour, avec des jours sans alcool. L'alcool est cancérigène dès le 1er verre.",
+       defi:"Calculez votre consommation hebdomadaire moyenne. Êtes-vous sous les seuils recommandés ?",
+       question:"Quel est le nombre maximum de verres d'alcool recommandé par semaine ?",
+       options:["5","7","10","14"],correct:2,
+       speech:"Balise 50 🍷 Les recommandations sur l'alcool ont évolué. Connaissez-vous les nouvelles ?",avatar:"🧠"},
+      {num:51,theme:"🌿 Activité physique & nature",pts:20,
+       savoir:"20 min d'activité en plein air réduisent le cortisol de 21%. La marche rapide quotidienne réduit le risque de diabète de type 2 de 30% et d'Alzheimer de 40%.",
+       defi:"Estimez combien de pas vous faites en moyenne par jour. Objectif adulte : 7 500 pas.",
+       question:"De combien la marche régulière réduit-elle le risque d'Alzheimer ?",
+       options:["10%","20%","40%","60%"],correct:2,
+       speech:"Balise 51 🌿 Dernière balise sur ce beau parvis ! Une dernière info capitale.",avatar:"🌿"},
+    ]
+  },
+
+  // ─────────────────────────────────────────
+  senior: {
+    label:"👴 Séniors",
+    color:"#a29bfe",
+    avatarDefault:"👴",
+    balises:[
+      {num:42,theme:"🚶 Marche & équilibre",pts:10,
+       savoir:"La marche est l'activité physique idéale pour les séniors : elle renforce les os, améliore l'équilibre et réduit le risque de chute de 30%. 30 minutes par jour suffisent !",
+       defi:"Marchez 10 pas en ligne droite en regardant devant vous. C'est un test d'équilibre simple.",
+       question:"De combien la marche régulière réduit-elle le risque de chute ?",
+       options:["10%","20%","30%","50%"],correct:2,
+       speech:"Balise 42 🚶 Bravo d'être actif ! La marche a des vertus insoupçonnées pour les séniors.",avatar:"🚶"},
+      {num:43,theme:"😴 Sommeil senior",pts:10,
+       savoir:"Les besoins en sommeil restent de 7 à 8h après 60 ans. Le sommeil profond diminue mais il ne faut pas le compenser par des somnifères : leur usage prolongé fragilise l'équilibre et la mémoire.",
+       defi:"Pensez à votre rythme de sommeil. Vous levez-vous à heure régulière ? C'est la clé !",
+       question:"Combien d'heures de sommeil sont recommandées après 60 ans ?",
+       options:["5 à 6h","7 à 8h","9 à 10h","4 à 5h"],correct:1,
+       speech:"Balise 43 😴 Le sommeil change avec l'âge mais reste essentiel. Parlons-en.",avatar:"😴"},
+      {num:44,theme:"🦴 Ostéoporose",pts:10,
+       savoir:"L'ostéoporose touche 40% des femmes et 15% des hommes après 65 ans. Le calcium (produits laitiers, sardines) et la vitamine D (soleil, poisson) sont essentiels pour protéger les os.",
+       defi:"Faites 5 montées sur la pointe des pieds. Cet exercice stimule les os des jambes.",
+       question:"Quelle proportion des femmes est touchée par l'ostéoporose après 65 ans ?",
+       options:["15%","25%","40%","60%"],correct:2,
+       speech:"Balise 44 🦴 Les os, on n'y pense que quand ils cassent ! Prévenons ensemble.",avatar:"💪"},
+      {num:45,theme:"🥗 Nutrition senior",pts:10,
+       savoir:"Après 70 ans, les besoins en protéines augmentent (1,2g/kg/jour) pour éviter la sarcopénie (fonte musculaire). Un repas sans protéines est une occasion manquée !",
+       defi:"Pensez à votre dernier repas. Y avait-il des protéines ? (viande, poisson, œuf, légumineuses)",
+       question:"Pourquoi les besoins en protéines augmentent-ils après 70 ans ?",
+       options:["Pour grossir","Pour éviter la fonte musculaire","Pour les os","Pour l'énergie"],correct:1,
+       speech:"Balise 45 🥗 L'alimentation du sénior a ses spécificités. Savez-vous lesquelles ?",avatar:"🥗"},
+      {num:46,theme:"🫀 Cœur & hypertension",pts:20,
+       savoir:"L'hypertension artérielle touche 1 Français sur 3 après 65 ans. Elle est souvent silencieuse. La mesurer régulièrement et marcher 30 min/jour sont les meilleurs remèdes.",
+       defi:"Prenez votre pouls au poignet pendant 10 secondes et multipliez par 6. Normal : 60-100/min.",
+       question:"Quelle proportion des Français après 65 ans souffre d'hypertension artérielle ?",
+       options:["1 sur 10","1 sur 5","1 sur 3","1 sur 2"],correct:2,
+       speech:"Balise 46 🫀 L'hypertension, ce mal silencieux. Prenez-vous votre tension régulièrement ?",avatar:"❤️"},
+      {num:47,theme:"🧠 Mémoire & prévention",pts:20,
+       savoir:"La marche régulière réduit le risque d'Alzheimer de 40%. Les activités intellectuelles (lecture, jeux, langues) entretiennent les connexions neuronales. Le cerveau se muscule aussi !",
+       defi:"Mémorisez ces 3 mots : PALMIER – SANTÉ – PIERRESVIVES. Vous devrez les redonner à la fin.",
+       question:"De combien la marche régulière réduit-elle le risque d'Alzheimer ?",
+       options:["10%","20%","40%","60%"],correct:2,
+       speech:"Balise 47 🧠 Le cerveau se protège aussi ! Attention, j'ai un défi mémo pour vous.",avatar:"🧠"},
+      {num:48,theme:"💊 Polymédication",pts:20,
+       savoir:"50% des séniors prennent plus de 5 médicaments par jour (polymédication). Le risque d'interactions médicamenteuses augmente avec le nombre de médicaments. Parlez-en à votre médecin !",
+       defi:"Si vous prenez des médicaments, savez-vous les prendre à la bonne heure et avec ou sans repas ?",
+       question:"Quel pourcentage des séniors prend plus de 5 médicaments par jour ?",
+       options:["20%","35%","50%","70%"],correct:2,
+       speech:"Balise 48 💊 La polymédication, un risque souvent sous-estimé chez les séniors.",avatar:"⚕️"},
+      {num:49,theme:"🌡️ Chaleur & hydratation",pts:20,
+       savoir:"Les séniors ressentent moins bien la soif et régulent moins bien leur température. En été, il faut boire 1,5L d'eau par jour minimum et éviter les sorties entre 12h et 16h.",
+       defi:"Buvez une gorgée d'eau si vous en avez. Avez-vous bu au moins 6 verres aujourd'hui ?",
+       question:"Combien de litres d'eau minimum faut-il boire par jour pour un sénior, l'été ?",
+       options:["0.5L","1L","1.5L","3L"],correct:2,
+       speech:"Balise 49 💧 La chaleur sur ce parvis peut être intense. L'hydratation est vitale !",avatar:"💧"},
+      {num:50,theme:"🤝 Lien social",pts:20,
+       savoir:"L'isolement social est aussi dangereux pour la santé que fumer 15 cigarettes par jour. Les liens sociaux réduisent le risque de mortalité prématurée de 50% !",
+       defi:"Pensez à 3 personnes que vous n'avez pas vues depuis plus d'un mois. Appelez-en une ce soir !",
+       question:"L'isolement social augmente la mortalité autant que fumer combien de cigarettes par jour ?",
+       options:["5","10","15","20"],correct:2,
+       speech:"Balise 50 🤝 Le lien social, un médicament naturel et gratuit. Parlons chiffres.",avatar:"🤝"},
+      {num:51,theme:"🌿 Bien vieillir en nature",pts:20,
+       savoir:"Selon l'OMS, vieillir en bonne santé c'est maintenir ses capacités fonctionnelles. La marche en plein air, les activités sociales et l'alimentation équilibrée sont les 3 piliers du bien-vieillir.",
+       defi:"Respirez profondément l'air du parvis 5 fois. Profitez de ce moment de bien-être mérité !",
+       question:"Selon l'OMS, quels sont les piliers du bien-vieillir ?",
+       options:["Médicaments uniquement","Repos complet","Activité, social, alimentation","Chaleur et confort"],correct:2,
+       speech:"Balise 51 🌿 Dernière balise ! Bravo pour cette course. Un dernier message pour bien vieillir.",avatar:"🌿"},
+    ]
+  }
+};
+
+// ═══════════════════════════════════════════
+// ÉTAT
+// ═══════════════════════════════════════════
+let state = {
+  profil: null, team:'',
+  visited:{}, results:[],
+  timerInterval:null, startTime:null,
+  currentBalise:null, numBuffer:'',
+  qcmAnswered:false, qcmResult:null, siDone:false
+};
+
+// ═══════════════════════════════════════════
+// ACCUEIL
+// ═══════════════════════════════════════════
+function selectProfil(btn) {
+  document.querySelectorAll('.profil-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  state.profil = btn.dataset.p;
+  // Couleur accent dynamique
+  const col = DATA[state.profil].color;
+  document.documentElement.style.setProperty('--accent', col);
+  document.documentElement.style.setProperty('--accent-dark', shadeColor(col, -20));
+  // Classe body pour adaptations CSS
+  document.body.className = 'profil-'+state.profil;
+}
+
+function shadeColor(hex, pct) {
+  const n = parseInt(hex.replace('#',''), 16);
+  const r = Math.min(255, Math.max(0, (n>>16) + pct));
+  const g = Math.min(255, Math.max(0, ((n>>8)&0xff) + pct));
+  const b = Math.min(255, Math.max(0, (n&0xff) + pct));
+  return '#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');
+}
+
+function startCourse() {
+  if(!state.profil) { alert('Choisis un profil !'); return; }
+  state.team = document.getElementById('team-name').value.trim() || 'Participant';
+  state.visited={}; state.results=[];
+  state.startTime = Date.now();
+  // Pill profil
+  const d = DATA[state.profil];
+  const pill = document.getElementById('profil-pill');
+  pill.textContent = d.label;
+  pill.style.color = d.color;
+  pill.style.borderColor = d.color;
+  startTimer();
+  show('screen-saisie');
+}
+
+function startTimer() {
+  const dur = 5*60*1000;
+  state.timerInterval = setInterval(()=>{
+    const left = dur-(Date.now()-state.startTime);
+    const el = document.getElementById('timer-display');
+    if(left<=0){ el.textContent='00:00'; el.className='timer-badge danger'; return; }
+    const m=Math.floor(left/60000), s=Math.floor((left%60000)/1000);
+    el.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    if(m<1) el.className='timer-badge danger';
+    else if(m<2) el.className='timer-badge warning';
+    else el.className='timer-badge';
+  },1000);
+}
+
+// ═══════════════════════════════════════════
+// SAISIE
+// ═══════════════════════════════════════════
+function numKey(k) {
+  const err=document.getElementById('saisie-error');
+  err.textContent='';
+  if(k==='del') { state.numBuffer=state.numBuffer.slice(0,-1); }
+  else if(k==='ok') {
+    const n=parseInt(state.numBuffer);
+    if(isNaN(n)){ err.textContent='Saisis un numéro !'; return; }
+    if(n<42||n>51){ err.textContent='Numéro entre 42 et 51 !'; state.numBuffer=''; updateDisplay(); return; }
+    const balise=DATA[state.profil].balises.find(b=>b.num===n);
+    if(!balise){ err.textContent='Balise introuvable !'; return; }
+    if(state.visited[n]){ err.textContent=`Balise ${n} déjà pointée !`; state.numBuffer=''; updateDisplay(); return; }
+    state.numBuffer=''; updateDisplay();
+    showBalise(balise); return;
+  } else { if(state.numBuffer.length<2) state.numBuffer+=k; }
+  updateDisplay();
+}
+function updateDisplay(){ document.getElementById('num-display').textContent=state.numBuffer.padEnd(2,'_').split('').join(' '); }
+
+// ═══════════════════════════════════════════
+// AFFICHAGE BALISE
+// ═══════════════════════════════════════════
+function showBalise(b) {
+  state.currentBalise=b;
+  state.qcmAnswered=false; state.qcmResult=null; state.siDone=false;
+
+  const vc=Object.keys(state.visited).length, rc=10-vc;
+  document.getElementById('score-display').textContent='? pts';
+  document.getElementById('visited-count').textContent=vc;
+  const rem=document.getElementById('remaining-count');
+  rem.textContent=rc>0?`${rc} restante${rc>1?'s':''}`:'🏁 toutes pointées !';
+  rem.style.color=rc===0?'var(--green)':rc<=3?'var(--red)':'var(--yellow)';
+
+  document.getElementById('avatar-emoji').textContent=b.avatar||DATA[state.profil].avatarDefault;
+  document.getElementById('avatar-speech').textContent=b.speech;
+
+  const numEl=document.getElementById('b-num');
+  numEl.textContent=b.num;
+  numEl.style.background=DATA[state.profil].color;
+  numEl.style.color='#fff';
+  document.getElementById('b-theme').textContent=b.theme;
+  document.getElementById('b-pts').textContent=b.pts+' points';
+  document.getElementById('b-savoir').textContent=b.savoir;
+  document.getElementById('b-defi').textContent=b.defi;
+  document.getElementById('qcm-question').textContent='❓ '+b.question;
+
+  const optDiv=document.getElementById('qcm-options');
+  optDiv.innerHTML='';
+  b.options.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='qcm-btn'; btn.textContent=opt;
+    btn.onclick=()=>answerQCM(i,btn,b);
+    optDiv.appendChild(btn);
+  });
+
+  document.getElementById('si-panel').classList.remove('show');
+  document.getElementById('si-btn').style.display='flex';
+  document.getElementById('si-validated').classList.remove('show');
+  document.getElementById('validated-pts').textContent='';
+  document.getElementById('validated-calcul').innerHTML='';
+  document.getElementById('btn-next').classList.remove('show');
+  show('screen-balise');
+}
+
+// ═══════════════════════════════════════════
+// QCM
+// ═══════════════════════════════════════════
+function answerQCM(idx,btn,b) {
+  if(state.qcmAnswered) return;
+  state.qcmAnswered=true;
+  document.querySelectorAll('.qcm-btn').forEach(b2=>b2.disabled=true);
+  if(idx===b.correct) {
+    btn.classList.add('correct');
+    state.qcmResult=true;
+    document.getElementById('avatar-emoji').textContent='🎉';
+    document.getElementById('avatar-speech').textContent='Bonne réponse ! 🎉 Valide ton passage.';
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('.qcm-btn')[b.correct].classList.add('correct');
+    state.qcmResult=false;
+    document.getElementById('avatar-emoji').textContent='😅';
+    document.getElementById('avatar-speech').textContent=
+      'Pas tout à fait ! La réponse : '+b.options[b.correct]+'. Valide quand même !';
+  }
+  setTimeout(()=>{
+    document.getElementById('si-panel').classList.add('show');
+    document.getElementById('si-panel').scrollIntoView({behavior:'smooth',block:'center'});
+  },600);
+}
+
+// ═══════════════════════════════════════════
+// VALIDATION
+// ═══════════════════════════════════════════
+function validatePassage() {
+  if(state.siDone) return;
+  state.siDone=true;
+  const b=state.currentBalise;
+  const ok=state.qcmResult===true;
+  const earned=ok?b.pts:Math.max(0,b.pts-5);
+
+  document.getElementById('si-btn').style.display='none';
+  state.visited[b.num]={pts:b.pts,correct:ok,earned};
+  state.results.push({num:b.num,theme:b.theme,pts:b.pts,correct:ok,earned});
+
+  const ptsEl=document.getElementById('validated-pts');
+  const calcEl=document.getElementById('validated-calcul');
+  const accentCol=DATA[state.profil].color;
+
+  if(ok) {
+    ptsEl.textContent=`+${b.pts} pts`;
+    ptsEl.style.color='var(--green)';
+    calcEl.innerHTML=`✅ Bonne réponse → <strong style="color:var(--green)">+${b.pts} pts</strong>`;
+    document.getElementById('avatar-emoji').textContent='✅';
+    document.getElementById('avatar-speech').textContent=`+${b.pts} pts ! Continue, il reste peu de temps ! ⏱`;
+  } else {
+    ptsEl.textContent=`+${earned} pts`;
+    ptsEl.style.color='var(--yellow)';
+    calcEl.innerHTML=`❌ <strong>${b.pts}</strong> − 5 = <strong style="color:var(--yellow)">+${earned} pts</strong>`;
+    document.getElementById('avatar-emoji').textContent='📝';
+    document.getElementById('avatar-speech').textContent=`Enregistré. ${b.pts}−5=${earned} pts. Dépêche-toi ! ⏱`;
+  }
+
+  const vc=Object.keys(state.visited).length, rc=10-vc;
+  document.getElementById('visited-count').textContent=vc;
+  const rem=document.getElementById('remaining-count');
+  rem.textContent=rc>0?`${rc} restante${rc>1?'s':''}`:'🏁 toutes pointées !';
+  rem.style.color=rc===0?'var(--green)':rc<=3?'var(--red)':'var(--yellow)';
+
+  document.getElementById('si-validated').classList.add('show');
+  setTimeout(()=>{
+    const btnNext=document.getElementById('btn-next');
+    btnNext.textContent=rc>0?`Prochaine balise → (${rc} restante${rc>1?'s':''})`:'🏁 Terminer la course';
+    btnNext.classList.add('show');
+    btnNext.scrollIntoView({behavior:'smooth',block:'center'});
+  },600);
+}
+
+// ═══════════════════════════════════════════
+// NAVIGATION & FIN
+// ═══════════════════════════════════════════
+function nextBalise() {
+  if(DATA[state.profil].balises.filter(b=>!state.visited[b.num]).length===0){ endCourse(); return; }
+  state.numBuffer=''; updateDisplay();
+  document.getElementById('saisie-error').textContent='';
+  show('screen-saisie');
+}
+
+function endCourse() {
+  clearInterval(state.timerInterval);
+  const elapsed=Math.floor((Date.now()-state.startTime)/60000);
+  let scoreBalises=0;
+  state.results.forEach(r=>{ r.earned=r.correct?r.pts:Math.max(0,r.pts-5); scoreBalises+=r.earned; });
+  const penalty=Math.max(0,(elapsed-5))*10;
+  const final=Math.max(0,scoreBalises-penalty);
+
+  document.getElementById('fin-team').textContent=state.team+' · '+DATA[state.profil].label;
+  document.getElementById('final-score').textContent=final;
+
+  const pd=document.getElementById('fin-detail');
+  let details=`🎯 Score balises : ${scoreBalises} pts`;
+  if(penalty>0) details+=`  ·  ⏱ +${elapsed-5} min → −${penalty} pts`;
+  pd.textContent=details; pd.style.display='block';
+  pd.style.color=penalty>0?'var(--red)':'var(--green)';
+
+  document.getElementById('podium-icon').textContent=
+    final>=150?'🏆':final>=100?'🥈':final>=50?'🥉':'🎖️';
+
+  const tbody=document.getElementById('results-body');
+  tbody.innerHTML='';
+  state.results.forEach(r=>{
+    const tr=document.createElement('tr');
+    const ec=r.correct?'var(--green)':'var(--yellow)';
+    const ql=r.correct
+      ?`<span style="color:var(--green)">✅ +${r.pts}</span>`
+      :`<span style="color:var(--yellow)">❌ +${r.pts}−5=+${r.earned}</span>`;
+    tr.innerHTML=`<td style="font-weight:700;color:${DATA[state.profil].color}">${r.num}</td>
+      <td style="font-size:11px">${r.theme}</td>
+      <td style="font-weight:700;color:${ec}">${r.earned}</td>
+      <td style="font-size:11px">${ql}</td>`;
+    tbody.appendChild(tr);
+  });
+  show('screen-fin');
+}
+
+function restart() {
+  clearInterval(state.timerInterval);
+  state={profil:state.profil,team:'',visited:{},results:[],timerInterval:null,
+    startTime:null,currentBalise:null,numBuffer:'',qcmAnswered:false,qcmResult:null,siDone:false};
+  show('screen-home');
+}
+
+function show(id) {
+  ['screen-home','screen-saisie','screen-balise','screen-fin'].forEach(s=>{
+    document.getElementById(s).style.display='none';
+  });
+  document.getElementById(id).style.display='block';
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
